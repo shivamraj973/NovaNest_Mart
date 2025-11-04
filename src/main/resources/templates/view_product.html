@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base::layout(~{::section})}">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>View Details</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f8f9fa, #eaf0f1);
+        }
+
+        .card-sh {
+            border-radius: 15px;
+            background: #fff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .card-sh:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .product-title {
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .product-img {
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .product-img:hover {
+            transform: scale(1.05);
+        }
+
+        .price-tag {
+            font-size: 1.5rem;
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .strike-price {
+            text-decoration: line-through;
+            color: #7f8c8d;
+        }
+
+        .discount-text {
+            color: #27ae60;
+            font-weight: 600;
+        }
+
+        .feature-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .feature-icon:hover {
+            transform: scale(1.2);
+        }
+
+        .btn-danger, .btn-warning {
+            font-weight: 600;
+            padding: 12px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+<section>
+    <div class="container card-sh p-5 my-5">
+        <div class="row g-4 align-items-center">
+
+            <!-- Success message -->
+            <th:block th:if="${session.succMsg}">
+                <p class="text-success text-center alert alert-success" role="alert">
+                    [[${session.succMsg}]]
+                </p>
+                <th:block th:text="${@commonServiceImp.removeSessionMessage()}"></th:block>
+            </th:block>
+
+            <!-- Error message -->
+            <th:block th:if="${session.errorMsg}">
+                <p class="text-danger text-center alert alert-danger" role="alert">
+                    [[${session.errorMsg}]]
+                </p>
+                <th:block th:text="${@commonServiceImp.removeSessionMessage()}"></th:block>
+            </th:block>
+
+            <!-- Product Image -->
+            <div class="col-md-6 text-center">
+                <img th:src="@{'/img/product/' + ${product.image}}"
+                     alt="product" width="100%" style="max-width: 350px;" class="product-img shadow-sm"/>
+            </div>
+
+            <!-- Product Details -->
+            <div class="col-md-6">
+                <h2 class="product-title">[[${product.title}]]</h2>
+
+                <p><span class="fw-bold">Description :</span><br>
+                    [[${product.description}]]
+                </p>
+
+                <p>
+                    <span class="fw-bold">Product Details :</span><br>
+                    Status :
+                    <th:block th:if="${product.stock > 0}">
+                        <span class="badge bg-success">Available</span>
+                    </th:block>
+                    <th:block th:unless="${product.stock > 0}">
+                        <span class="badge bg-warning">Out of Stock</span>
+                    </th:block>
+                    <br> Category: [[${product.category}]]<br>
+                    Policy: 7 Days Replacement & Return
+                </p>
+
+                <p class="price-tag">
+                    <i class="fas fa-rupee-sign"></i> [[${product.discountedPrice}]]
+                    <span class="strike-price">[[${product.price}]]</span>
+                    <span class="discount-text">[[${product.discount}]]% off</span>
+                </p>
+
+                <div class="row text-center mb-4">
+                    <div class="col-md-4 text-success feature-icon">
+                        <i class="fas fa-money-bill-wave fa-2x"></i>
+                        <p class="mb-0">Cash on Delivery</p>
+                    </div>
+                    <div class="col-md-4 text-danger feature-icon">
+                        <i class="fas fa-undo-alt fa-2x"></i>
+                        <p class="mb-0">Return Available</p>
+                    </div>
+                    <div class="col-md-4 text-primary feature-icon">
+                        <i class="fas fa-truck-moving fa-2x"></i>
+                        <p class="mb-0">Free Shipping</p>
+                    </div>
+                </div>
+
+                <!-- Add to Cart / Sign In Logic -->
+                <th:block th:if="${product.stock > 0}">
+                    <th:block th:if="${user == null}">
+                        <a href="/signin" class="btn btn-danger col-md-12">
+                            <i class="fas fa-cart-plus"></i> Add To Cart
+                        </a>
+                    </th:block>
+                    <th:block th:unless="${user == null}">
+                        <a th:href="@{'/user/addCart?pid=' + ${product.id} + '&uid=' + ${user.id}}"
+                           class="btn btn-danger col-md-12">
+                            <i class="fas fa-cart-plus"></i> Add To Cart
+                        </a>
+                    </th:block>
+                </th:block>
+
+                <!-- Out of stock button -->
+                <th:block th:unless="${product.stock > 0}">
+                    <a href="#" class="btn btn-warning text-white col-md-12">
+                        Out of Stock
+                    </a>
+                </th:block>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+UPDATE user_dtls
+SET password = 'admin1@123'
+WHERE id = 3; 
+
+
+$2a$10$hXuhdMM/LidoUj87kxugJuru5gmOuxdWMt39OQT09kmNjktlMl0OC
+
+
+
+UPDATE user_dtls 
+SET password = '$2a$10$hXuhdMM/LidoUj87kxugJuru5gmOuxdWMt39OQT09kmNjktlMl0OC'
+WHERE role = 'ROLE_ADMIN';
+
+
+INSERT INTO user_dtls (name, email, password, role, is_enable, account_non_locked, failed_attempt)
+VALUES ('adminpro', 'adminpro@gmail.com', 'adminpro123', 'ROLE_ADMIN', 1, 1, 0);
+
+
+rohanrajput2290676@gmail.com
+rohan1@#
